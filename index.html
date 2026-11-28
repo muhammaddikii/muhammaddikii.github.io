@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Diki · Actuarial Science</title>
+<meta name="description" content="Portfolio of Muhammad Diki, Actuarial Science graduate with experience in insurance operations, statistical analysis and data processing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Jost = alternatif Futura (judul), Poppins = teks pendukung -->
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#02021c;
+    --navy:#050a3a;
+    --blue:#0a3fa8;
+    --cyan:#0b9be8;
+    --accent:#5cc8ff;
+    --text:#ffffff;
+    --muted:rgba(255,255,255,.68);
+    --card:rgba(255,255,255,.055);
+    --line:rgba(255,255,255,.14);
+    --radius:18px;
+    --font-head:'Jost','Futura','Century Gothic',sans-serif;
+    --font-body:'Poppins',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);color:var(--text);line-height:1.65;
+    background:
+      radial-gradient(60% 45% at 0% 72%, rgba(11,155,232,.55), transparent 70%),
+      radial-gradient(45% 35% at 100% 2%, rgba(30,100,190,.55), transparent 70%),
+      radial-gradient(55% 40% at 65% 100%, rgba(10,63,168,.65), transparent 70%),
+      linear-gradient(180deg,#02021c 0%,#030735 55%,#04103f 100%);
+    background-attachment:fixed;
+    background-color:var(--bg);
+    min-height:100vh;overflow-x:hidden;
+  }
+  /* efek grain seperti pada banner */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.16;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  section{padding:96px 0}
+  h1,h2,h3{font-family:var(--font-head);font-weight:400;line-height:1.1}
+  .eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:14px}
+  h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:12px}
+  .lead{color:var(--muted);max-width:60ch}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      background:rgba(2,2,28,.45);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 0}
+  .logo{font-family:var(--font-head);font-size:1.45rem;letter-spacing:.04em;line-height:1.2}
+  .logo b{font-weight:500;color:var(--accent)}
+  .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;font-size:.88rem}
+  .links a{color:var(--muted);transition:color .2s}
+  .links a:hover{color:#fff}
+  @media(max-width:720px){.links{gap:2px 14px;font-size:.8rem}.logo{font-size:1.2rem}.nav-in{padding:10px 0}}
+
+  /* HERO */
+  .hero{padding:56px 0 90px}
+  .contact-top{display:flex;flex-direction:column;gap:14px;margin-bottom:70px}
+  .contact-top a{display:flex;align-items:center;gap:16px;font-size:.95rem;width:fit-content;opacity:.92;transition:opacity .2s}
+  .contact-top a:hover{opacity:1;color:var(--accent)}
+  .contact-top svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(3rem,8vw,6.2rem);letter-spacing:-.01em;margin-bottom:10px}
+  .hero .role{font-family:var(--font-head);font-size:clamp(1.1rem,2.2vw,1.6rem);letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px}
+  .hero p{color:var(--muted);max-width:52ch;margin-bottom:30px}
+  .btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{padding:12px 26px;border-radius:999px;font-size:.9rem;font-weight:500;border:1px solid var(--line);transition:.25s;cursor:pointer;background:transparent;color:#fff;font-family:inherit}
+  .btn.primary{background:linear-gradient(120deg,var(--blue),var(--cyan));border-color:transparent;box-shadow:0 8px 30px rgba(11,155,232,.35)}
+  .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+  .stat b{display:block;font-family:var(--font-head);font-size:2rem;font-weight:400}
+  .stat span{font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .glass{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  /* profile photo in hero (hides itself if the file is missing) */
+  .photo{margin:0;padding:10px;max-width:380px;justify-self:center;width:100%}
+  .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:12px;display:block}
+  .hero-grid.no-photo{grid-template-columns:1fr}
+  .hero-grid.no-photo .photo{display:none}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.contact-top{margin-bottom:44px}.photo{max-width:300px;justify-self:start}}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:34px}
+  .about-grid .glass{padding:28px}
+  .about-grid h3{font-family:var(--font-body);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500}
+  .edu{margin-bottom:16px}
+  .edu b{font-weight:500}
+  .edu span{display:block;color:var(--muted);font-size:.88rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.78rem;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+  /* PROJECTS */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
+  .filters button{padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 .82rem var(--font-body);cursor:pointer;transition:.2s}
+  .filters button:hover{color:#fff}
+  .filters button.on{background:rgba(92,200,255,.16);border-color:var(--accent);color:#fff}
+  .filters button em{font-style:normal;opacity:.6;margin-left:6px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+  .card{padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
+  .card:hover{transform:translateY(-5px);border-color:rgba(92,200,255,.55)}
+  .card .tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font-size:1.5rem}
+  .card .sub{font-size:.85rem;color:var(--muted);margin-top:-6px}
+  .card p{font-size:.88rem;color:var(--muted)}
+  .card ul{list-style:none;font-size:.84rem;color:var(--muted);display:grid;gap:6px}
+  .card li{padding-left:18px;position:relative}
+  .card li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:1px;background:var(--accent)}
+  .card .chips{margin-top:auto;padding-top:6px}
+  .card.hide{display:none}
+  .card .cover{width:calc(100% + 52px);margin:-26px -26px 4px;aspect-ratio:16/10;height:auto;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0;display:block;cursor:zoom-in}
+  .photos{position:relative;width:calc(100% + 52px);margin:-26px -26px 4px;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden}
+  .photos .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .photos .track::-webkit-scrollbar{display:none}
+  .photos img{flex:0 0 100%;width:100%;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:center;cursor:zoom-in;display:block}
+  .photos .nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(2,2,28,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:.2s}
+  .photos .nav:hover{border-color:var(--accent);color:var(--accent)}
+  .photos .prev{left:10px}.photos .next{right:10px}
+  .photos .count{position:absolute;right:10px;bottom:10px;font-size:.7rem;background:rgba(2,2,28,.65);padding:2px 10px;border-radius:999px}
+  .linkbtn{margin-top:2px;align-self:flex-start;background:none;border:1px solid var(--line);color:#fff;border-radius:999px;padding:6px 16px;font:500 .78rem var(--font-body);cursor:pointer;transition:.2s}
+  .linkbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* CERTIFICATIONS */
+  .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:34px}
+  .cert{padding:22px;display:flex;flex-direction:column;gap:6px;transition:transform .3s,border-color .3s}
+  .cert:hover{transform:translateY(-4px);border-color:rgba(92,200,255,.55)}
+  .cert .tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .cert h3{font-size:1.25rem}
+  .cert .meta{font-size:.84rem;color:var(--muted)}
+  .cert p{font-size:.86rem;color:var(--muted)}
+  .cert .thumb{width:calc(100% + 44px);margin:-22px -22px 10px;aspect-ratio:1.414;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0;display:block;cursor:zoom-in}
+  .cert a{margin-top:auto;padding-top:8px;font-size:.82rem;color:var(--accent)}
+  .cert a:hover{text-decoration:underline}
+
+  /* GALLERY: auto-scrolling strip (pauses on hover) */
+  .moments-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .moments-head .hint{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-bottom:14px}
+  .marquee{overflow:hidden;margin-top:34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .marquee-track{display:flex;gap:16px;width:max-content;animation:marquee var(--dur,60s) linear infinite}
+  .marquee{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .marquee.paused .marquee-track{animation-play-state:paused}
+  .marquee:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:14px}
+  @keyframes marquee{to{transform:translateX(calc(-50% - 8px))}}
+  .m-item{position:relative;flex:0 0 auto;width:320px;aspect-ratio:4/3;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .m-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .m-item:hover img{transform:scale(1.05)}
+  .m-item span{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);font-size:.72rem;padding:4px 12px;border-radius:999px;background:rgba(2,2,28,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-zoom{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(2,2,28,.6);color:#fff;cursor:zoom-in;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:.2s}
+  .m-zoom:hover{border-color:var(--accent);color:var(--accent)}
+  @media(max-width:560px){.m-item{width:240px}}
+  @media(prefers-reduced-motion:reduce){.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.marquee-track{animation:none}}
+
+  /* LIGHTBOX (click to enlarge) */
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(2,2,28,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:88vh;border-radius:12px}
+
+  /* TIMELINE */
+  .timeline{position:relative;margin-top:40px;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--accent),transparent)}
+  .tl{position:relative;padding-bottom:30px}
+  .tl::before{content:"";position:absolute;left:-28px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 14px var(--accent)}
+  .tl time{font-size:.76rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  .tl h3{font-size:1.3rem;margin:2px 0}
+  .tl p{color:var(--muted);font-size:.88rem}
+
+  /* SKILLS */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:34px}
+  .skill-grid .glass{padding:26px}
+  .skill-grid h3{font-family:var(--font-body);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;font-weight:500}
+
+  /* CONTACT */
+  .contact-box{padding:44px;text-align:center;margin-top:10px}
+  .contact-box h2{font-size:clamp(2rem,5vw,3.4rem)}
+  .contact-list{display:grid;gap:12px;max-width:460px;margin:28px auto 0}
+  .crow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);font-size:.9rem}
+  .crow button{background:none;border:1px solid var(--line);color:#fff;border-radius:999px;padding:4px 14px;font:500 .75rem var(--font-body);cursor:pointer;transition:.2s}
+  .crow button:hover{border-color:var(--accent);color:var(--accent)}
+  .crow span{min-width:0;overflow-wrap:anywhere}
+  .contact-list{min-width:0}
+  @media(max-width:560px){.contact-box{padding:32px 18px}.crow{padding:12px 14px;font-size:.82rem}}
+  footer{padding:36px 0 50px;text-align:center;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line)}
+
+  /* ANIMATION */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Muhammad <b>Diki</b></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#projects">Experience</a><a href="#journey">Journey</a><a href="#certifications">Certifications</a><a href="#moments">Gallery</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="contact-top">
+      <a href="mailto:dikiimhd@gmail.com">
+        <svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="1"/><path d="M2 7l14 11L30 7"/></svg>
+        dikiimhd@gmail.com
+      </a>
+      <a href="tel:+6282287103760">
+        <svg viewBox="0 0 32 32"><path d="M9 3l4 7-3 2c1.5 3.5 4.500 6.500 8 8l2-3 7 4-1.500 5c-1 1-3 1.500-5 1C13 26 6 19 3.500 9.500 3 7.500 3.500 5.500 4.500 4.500z"/></svg>
+        +62 822-8710-3760
+      </a>
+    </div>
+
+    <div class="hero-grid">
+      <div class="reveal in">
+        <h1>Muhammad Diki</h1>
+        <div class="role">Actuarial Science</div>
+        <p>Actuarial Science graduate with experience in insurance operations, statistical analysis and data processing. Analytical, adaptable and a quick learner, interested in insurance, finance, risk management and data analytics.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">See my experience</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>3.13</b><span>GPA out of 4.00</span></div>
+          <div class="stat"><b>603</b><span>English test score</span></div>
+          <div class="stat"><b>5</b><span>Organisational roles</span></div>
+        </div>
+      </div>
+
+      <!-- Profile photo: save as images/profil.jpg. If the file is missing, this block hides itself -->
+      <figure class="glass photo reveal in">
+        <img src="images/profil.jpg" alt="Photo of Muhammad Diki"
+             onerror="this.closest('.hero-grid').classList.add('no-photo')">
+      </figure>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap reveal">
+    <div class="eyebrow">About</div>
+    <h2>Bridging analytical insights and financial solutions.</h2>
+    <p class="lead">I studied Actuarial Science at Institut Teknologi Sumatera, developing a strong foundation in statistical analysis, financial mathematics, and risk management. My undergraduate thesis focused on forecasting ANTAM stock return volatility using the ARIMA-GARCH-X model in RStudio. During my internship at PT Asuransi Jasa Tania Tbk, I gained practical experience in insurance operations, including policy issuance, renewals, underwriting, and claims reserve estimation. Beyond academics and professional experience, my involvement in student organizations strengthened my leadership, teamwork, and communication skills. I am interested in applying analytical and problem-solving abilities to actuarial, insurance, and financial services.</p>
+    <div class="about-grid">
+      <div class="glass">
+        <h3>Education</h3>
+        <div class="edu"><b>Bachelor of Actuarial Science</b><span>Institut Teknologi Sumatera, Lampung · Aug 2022 – Oct 2026 · GPA 3.13 / 4.00</span></div>
+        <div class="edu"><b>Senior High School, Science Major</b><span>SMAS Excellent Nurul Ikhlas, Sumatera Barat · Jul 2019 – Jun 2022 · 86.00 / 100.00</span></div>
+      </div>
+      <div class="glass">
+        <h3>Interested in</h3>
+        <div class="chips">
+          <span class="chip">Insurance</span><span class="chip">Finance</span>
+          <span class="chip">Risk management</span><span class="chip">Data analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="eyebrow">Experience</div>
+    <h2>Work, leadership &amp; achievements</h2>
+    <div class="filters" id="filters"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey">
+  <div class="wrap reveal">
+    <div class="eyebrow">Journey</div>
+    <h2>A path of learning, leadership, and growth.</h2>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section id="certifications">
+  <div class="wrap reveal">
+    <div class="eyebrow">Certifications</div>
+    <h2>Certificates &amp; credentials</h2>
+    <div class="certs" id="certs"></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY (auto-scrolling) ============ -->
+<section id="moments">
+  <div class="wrap reveal">
+    <div class="moments-head">
+      <div><div class="eyebrow">Gallery</div><h2>Activities in capture</h2></div>
+      <span class="hint" id="marquee-hint">Click to pause</span>
+    </div>
+  </div>
+  <div class="marquee"><div class="marquee-track" id="marquee-track"></div></div>
+</section>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="eyebrow">Skills</div>
+    <h2>Toolkit</h2>
+    <div class="skill-grid" id="skills-grid"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="glass contact-box">
+      <div class="eyebrow">Contact</div>
+      <h2>Let’s talk.</h2>
+      <p class="lead" style="margin-inline:auto">Based in Bandar Lampung and open to opportunities in insurance, finance, risk management and data analytics.</p>
+      <div class="contact-list">
+        <div class="crow"><span>dikiimhd@gmail.com</span><button data-copy="dikiimhd@gmail.com">Copy</button></div>
+        <div class="crow"><span>+62 822-8710-3760</span><button data-copy="+6282287103760">Copy</button></div>
+        <div class="crow"><span>linkedin.com/in/muhammaddiki</span><a href="https://www.linkedin.com/in/muhammaddiki" target="_blank" rel="noopener"><button>Open</button></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Muhammad Diki · 2026</footer>
+
+<script>
+/* =====================================================
+   EDIT THE DATA BELOW ONLY, the page follows automatically
+   ===================================================== */
+const CATEGORIES = { all:'All', research:'Research', work:'Work', organisation:'Organisation', achievement:'Achievement' };
+
+/* HOW TO ADD AN ORGANISATION: copy one block below, paste it after the last entry (add a comma
+   between blocks), then change the text. Use cat:'organisation'. Also add a line to JOURNEY.
+   Optional fields:
+     img:'images/file.jpg'        ONE photo on top of the card (click to enlarge)
+     pos:'50% 60%'                which part of that photo stays visible (x% y%)
+     imgs:[ {src:'images/a.jpg', pos:'50% 60%'}, {src:'images/b.jpg'} ]
+                                  TWO OR MORE photos (arrows / swipe). Use imgs INSTEAD of img.
+     cert:'images/cert-file.jpg'  adds a "View certificate" button
+   {
+     cat:'organisation',
+     tag:'Leadership · Jan–Dec 2024',
+     title:'Your position',
+     sub:'Organisation name',
+     desc:'One sentence on what the organisation or your role is about.',
+     bullets:['What you did 1','What you did 2'],
+     chips:['Skill 1','Skill 2']
+   }
+*/
+const PROJECTS = [
+  { cat:'research', tag:'Research · Undergraduate thesis 2026', title:'Forecasting ANTAM Stock Volatility Using the ARIMA-GARCH-X Model',
+    sub:'Institut Teknologi Sumatera · Actuarial Science',
+    imgs:[ {src:'images/thesis-cover.jpg', pos:'50% 0%'}, {src:'images/thesis.jpg', pos:'50% 72%'} ],
+    desc:'Forecasts ANTAM stock return volatility with an ARIMA-GARCH-X model, using gold futures trading volume as an exogenous variable.',
+    bullets:[
+      'Time series analysis, ARIMA modelling and GARCH-X volatility modelling with forecasting, done in RStudio',
+      'Adding gold futures trading volume improved the model’s ability to capture return volatility',
+      'The model gives insight into volatility dynamics and short-term forecasts, supporting financial risk assessment and investment decisions'],
+    chips:['ARIMA','GARCH-X','Time series','Volatility','R'] },
+
+  /* ===== TEMPLATE PENELITIAN 1: ganti semua teks di dalam [ ... ] ===== */
+  { cat:'research', tag:'Research · Internship Project 2025', title:'Claims Reserve Estimation Using the Bornhuetter-Ferguson Method',
+    sub:'PT Asuransi Jasa Tania Tbk · Actuarial Science, Institut Teknologi Sumatera',
+    imgs:[ {src:'images/projectkp-cover.jpg', pos:'50% 0%'}, {src:'images/projectkp.jpg', pos:'50% 56%'} ],
+    desc:'Estimated outstanding claims reserves (RBNS) for the JT Pekerja insurance product using the Bornhuetter-Ferguson method based on historical claims and earned premium data from 2023–2024.',
+    bullets:[
+      'Analyzed 36 historical claim records and monthly earned premium data, applying descriptive statistics and run-off triangle analysis.',
+      'Applied the Bornhuetter-Ferguson method through development factors, cumulative development factors (CDF), delay patterns, and loss ratios.',
+      'Estimated a total claims reserve of IDR 13,273,462.57, achieving a MAPE of 3.81%, indicating very good estimation accuracy.'],
+    chips:['Bornhuetter-Ferguson', 'Claims Reserving', 'Run-off Triangle', 'Loss Ratio', 'MAPE'] },
+
+  { cat:'work', tag:'Internship · Jun–Jul 2025', title:'Internship', sub:'PT Jasa Tania Tbk · Bandar Lampung',
+    imgs:[ {src:'images/intern.jpg', pos:'50% 52%'}, {src:'images/intern2.jpg', pos:'50% 36%'} ],
+    desc:'Insurance operations internship covering policy issuance, renewals and fee administration.',
+    bullets:[
+      'Managed the policy issuance process, from collecting client information and assessing coverage needs to accurate issuance in line with company procedures and regulations',
+      'Handled policy renewals by reviewing policies nearing expiry and verifying supporting documents',
+      'Prepared and managed marketing fees and additional fees, including calculations, record-keeping and coordination with stakeholders'],
+    chips:['Insurance operations','Policy issuance','Policy renewal','Documentation'] },
+
+  { cat:'organisation', tag:'Leadership · Dec 2024–Dec 2025', title:'Chairman, Member Representative Council', sub:'DPA HIMAKTU ITERA · Actuarial Science student association',
+    imgs:[ {src:'images/cert-dpa-chair.jpg', pos:'50% 50%'}, {src:'images/chair2.jpg', pos:'50% 50%'}, {src:'images/chair3.jpg', pos:'50% 64%'} ],
+    desc:'Led the council that oversees the association’s committees and executive board.',
+    bullets:[
+      'Led and coordinated the council, overseeing each committee’s performance in line with the AD/ART and applicable regulations',
+      'Oversaw the Executive Board, gathered and channelled student feedback, and gave strategic recommendations on organisational policy',
+      'Managed structure, assigned responsibilities to committees and contributed to regulations that strengthen governance and accountability'],
+    chips:['Leadership','Governance','Coordination'] },
+
+  { cat:'organisation', tag:'Leadership · Oct–Dec 2024', title:'Head of the Organizing Committee', sub:'HIMAKTU General Assembly (MUBES)',
+    imgs:[ {src:'images/mubes.jpg', pos:'50% 70%'}, {src:'images/mubes2.jpg', pos:'50% 60%'} ],
+    desc:'Planned and ran the association’s General Assembly from preparation to execution.',
+    bullets:[
+      'Coordinated the entire organizing committee and made sure the event met its objectives',
+      'Directed task allocation across divisions, monitored preparation progress and encouraged cross-functional coordination'],
+    chips:['Event management','Team coordination','Planning'] },
+
+  { cat:'organisation', tag:'Facilitation · Mar 2025–Mar 2026', title:'Public Relation Staff & Facilitator', sub:'Pemandu LKMM ITERA',
+    imgs:[ {src:'images/lkmm.jpg', pos:'50% 60%'}, {src:'images/lkmmall.jpg', pos:'50% 66%'}, {src:'images/lkmm2.jpg', pos:'50% 50%'} ],
+    desc:'Facilitator for the Basic-Level Student Management Skills Training (LKMM-TD).',
+    bullets:[
+      'Supported participants throughout the series of training activities',
+      'Led discussions, shared information and helped participants understand leadership and event management material'],
+    chips:['Facilitation','Public relations','Communication'] },
+
+  { cat:'organisation', tag:'Representation · Dec 2023–Dec 2024', title:'Commission I Staff', sub:'DPA HIMAKTU ITERA · Member Representative Council',
+    imgs:[ {src:'images/cert-dpa-komisi1.jpg', pos:'50% 50%'}, {src:'images/komisi1-2.jpg', pos:'50% 50%'} ],
+    desc:'Staff of Commission I in the association’s Member Representative Council (2024).',
+    bullets:[
+      'Actively gathered and addressed members’ aspirations, concerns and suggestions, ensuring their perspectives were represented in organizational decision-making',
+      'Monitored and evaluated the executive board’s performance for compliance with policies, regulations and ethical standards, giving constructive feedback and recommendations',
+      'Collaborated with fellow commission members, executive board representatives and stakeholders to strengthen communication, coordination and organizational effectiveness'],
+    chips:['Representation','Oversight','Stakeholder coordination'] },
+
+  { cat:'organisation', tag:'Mentorship · Oct–Nov 2023', title:'Mentorship Staff', sub:'Duta Kampus ITERA 2023 · Keluarga Mahasiswa ITERA',
+    imgs:[ {src:'images/cert-duta-mentorship.jpg', pos:'50% 50%'} ],
+    desc:'Member of the Mentorship Division of Duta Kampus ITERA 2023, the campus ambassador program (14 Oct – 12 Nov 2023).',
+    bullets:[
+      'Interviewed and screened prospective ambassador candidates as part of the selection process',
+      'Mentored the selected ambassadors throughout the quarantine period up to the final election night, supporting their preparation and development'],
+    chips:['Interviewing','Mentoring','Selection process'] },
+
+  { cat:'achievement', tag:'Achievement · 2022', title:'Awardee, Asia Kakehashi Project', sub:'Student exchange program · Japan',
+    imgs:[ {src:'images/kakehashi-cert.jpg'}, {src:'images/kakehashi-1.jpg'},{src:'images/kakehashi-2.jpg', pos:'50% 50%'}],
+    desc:'Selected for a student exchange program, gaining cultural and educational insights in Japan.',
+    bullets:['Selected as an awardee for an international student exchange program in Japan.',
+      'Participated in cultural activities and educational workshops to enhance cross-cultural understanding.',
+      'Gained first-hand exposure to Japanese culture, education, and social environments.',
+      'Developed cross-cultural communication, adaptability, and independence through an international learning experience.'],
+    chips:['Adaptability','International Exchange','Cross-cultural','Japan',] }
+];
+
+const JOURNEY = [
+  { time:'Oct 2026', title:'Graduated, Bachelor of Actuarial Science', text:'Institut Teknologi Sumatera · GPA 3.13 / 4.00 · Thesis on ANTAM stock volatility (ARIMA-GARCH-X)' },
+  { time:'Mar 2025 – Mar 2026', title:'Public Relation Staff & Facilitator', text:'Pemandu LKMM ITERA' },
+  { time:'Jun – Jul 2025', title:'Intern', text:'PT Jasa Tania Tbk, Bandar Lampung' },
+  { time:'Dec 2024 – Dec 2025', title:'Chairman, Member Representative Council', text:'DPA HIMAKTU ITERA' },
+  { time:'Oct – Dec 2024', title:'Head of the Organizing Committee', text:'HIMAKTU General Assembly (MUBES)' },
+  { time:'Feb 2024', title:'Completed Intro to Data Analytics', text:'RevoU Mini Course' },
+  { time:'Dec 2023 – Dec 2024', title:'Commission I Staff', text:'DPA HIMAKTU ITERA' },
+  { time:'Oct – Nov 2023', title:'Mentorship Staff', text:'Duta Kampus ITERA 2023' },
+  { time:'Aug 2022', title:'Started Actuarial Science at ITERA', text:'Institut Teknologi Sumatera, Lampung' }
+
+];
+
+/* CERTIFICATIONS: one block per certificate. Only title is required.
+   img = certificate image (click to enlarge), url = link to an online credential.
+   Tip: images may show personal data (birth date, ID numbers). Only publish what you are comfortable with. */
+const CERTIFICATIONS = [
+  { title:'Intro to Data Analytics', issuer:'RevoU · Mini Course', date:'2 Feb 2024',
+    desc:'Certificate of completion for a 2-week certified online course.', img:'images/cert-revou.jpg' },
+  { title:'ITERA English Proficiency Test (InciTe)', issuer:'Language Center, Institut Teknologi Sumatera', date:'4 Jul 2026',
+    desc:'Total score 603 (Listening 55 · Grammar & Written Expression 63 · Reading 63).', img:'images/cert-toefl.jpg' },
+  // { title:'Certificate name', issuer:'Issuing organisation', date:'Mon 2026', desc:'Short description', img:'images/cert-x.jpg', url:'https://...' },
+];
+
+/* GALLERY: the auto-scrolling strip. One line per photo (files live in images/). Click the strip to pause/play.
+   label = small caption on the photo (optional), pos = which part stays visible (optional, default centre).
+   Photos are cropped to 4:3 in the strip; click a photo to see it in full.
+   To remove a photo from the strip, delete its line. To add one, copy a line and change src and label. */
+const GALLERY = [
+  { src:'images/chair2.jpg',            label:'DPA Team' },
+  { src:'images/mubes.jpg',             label:'MUBES',                pos:'50% 78%' },
+  { src:'images/lkmmall.jpg',           label:'Pemandu LKMM Team',         pos:'50% 69%' },
+  { src:'images/intern.jpg',            label:'Intern Team',        pos:'50% 32%' },
+  { src:'images/komisi1-2.jpg',         label:'DPA · Commission I' },
+  { src:'images/projectkp.jpg',         label:'Internship seminar',   pos:'50% 55%' },
+  { src:'images/mubes2.jpg',            label:'MUBES',                pos:'50% 59%' },
+  { src:'images/lkmm.jpg',              label:'Pemandu LKMM',         pos:'50% 68%' },
+  { src:'images/intern2.jpg',           label:'PT Jasa Tania',        pos:'50% 52%' },
+  { src:'images/chair3.jpg',            label:'DPA HIMAKTU ITERA',    pos:'50% 65%' },
+  { src:'images/lkmm2.jpg',             label:'Pemandu LKMM' },
+  { src:'images/thesis.jpg',            label:'Thesis',               pos:'50% 62%' },
+  { src:'images/kakehashi-1.jpg',       label:'AKP Team' },
+  { src:'images/kakehashi-2.jpg',       label:'Kakehashi', pos:'50% 50%' },
+];
+
+const SKILLS = {
+  'Core skills': ['Data analysis','Time series analysis','Risk management','Claim Reserving','Financial forecasting','R (RStudio)'],
+  'Tools':       ['RStudio','Microsoft Excel','Microsoft Word','Microsoft Office','Microsoft Power Point','Canva','AI tools','Python (beginner)'],
+  'Soft skills': ['Adaptability','Communication','Leadership','Problem-solving','Teamwork & collaboration','Time management'],
+  'Languages':   ['Bahasa Indonesia · native','English · test score 603','Japanese · beginner']
+};
+
+/* ---------- render ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Filters + cards
+const filters = $('#filters'), cards = $('#cards');
+Object.entries(CATEGORIES).forEach(([key,label],i) => {
+  const n = key==='all' ? PROJECTS.length : PROJECTS.filter(p=>p.cat===key).length;
+  const b = document.createElement('button');
+  b.innerHTML = `${esc(label)}<em>${n}</em>`;
+  if(i===0) b.classList.add('on');
+  b.onclick = () => {
+    filters.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    cards.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', key!=='all' && c.dataset.cat!==key));
+  };
+  filters.appendChild(b);
+});
+// Photo block: 1 photo = static, 2+ photos = swipe/arrows. Supports img (single) or imgs (list).
+const photoBlock = p => {
+  const list = (p.imgs || (p.img ? [{src:p.img,pos:p.pos}] : [])).map(x => typeof x==='string' ? {src:x} : x);
+  if(!list.length) return '';
+  const imgs = list.map(x => `<img src="${esc(x.src)}" data-zoom="${esc(x.src)}" style="object-position:${esc(x.pos||p.pos||'50% 50%')}" alt="${esc(p.title)}" loading="lazy">`).join('');
+  const nav = list.length>1 ? `<button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button><span class="count">1 / ${list.length}</span>` : '';
+  return `<div class="photos"><div class="track">${imgs}</div>${nav}</div>`;
+};
+cards.innerHTML = PROJECTS.map(p => `
+  <article class="glass card" data-cat="${p.cat}">
+    ${photoBlock(p)}
+    <div class="tag">${esc(p.tag)}</div>
+    <h3>${esc(p.title)}</h3>
+    <div class="sub">${esc(p.sub)}</div>
+    <p>${esc(p.desc)}</p>
+    <ul>${p.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+    <div class="chips">${p.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>
+    ${p.cert ? `<button class="linkbtn" data-zoom="${esc(p.cert)}">View certificate →</button>` : ''}
+  </article>`).join('');
+
+// Photo arrows + counter
+document.querySelectorAll('.photos').forEach(box => {
+  const track = box.querySelector('.track'), cnt = box.querySelector('.count');
+  if(!cnt) return;
+  const go = d => track.scrollBy({left: d*track.clientWidth, behavior:'smooth'});
+  box.querySelector('.prev').onclick = () => go(-1);
+  box.querySelector('.next').onclick = () => go(1);
+  track.addEventListener('scroll', () => { cnt.textContent = (Math.round(track.scrollLeft/track.clientWidth)+1)+' / '+track.children.length; });
+});
+
+// Timeline
+$('#timeline').innerHTML = JOURNEY.map(j => `
+  <div class="tl"><time>${esc(j.time)}</time><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p></div>`).join('');
+
+// Certifications (section hides itself when the list is empty)
+if(CERTIFICATIONS.length){
+  $('#certs').innerHTML = CERTIFICATIONS.map(c => `
+    <article class="glass cert">
+      ${c.img ? `<img class="thumb" src="${esc(c.img)}" data-zoom="${esc(c.img)}" alt="Certificate: ${esc(c.title)}" loading="lazy">` : ''}
+      <div class="tag">Certification</div>
+      <h3>${esc(c.title)}</h3>
+      ${(c.issuer||c.date) ? `<div class="meta">${[c.issuer,c.date].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
+      ${c.desc ? `<p>${esc(c.desc)}</p>` : ''}
+      ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">View credential →</a>` : ''}
+    </article>`).join('');
+}else{
+  $('#certifications').remove();
+  document.querySelector('.links a[href="#certifications"]').remove();
+}
+
+// Gallery strip (the list is shown twice so the loop has no gap; section hides itself when empty)
+if(GALLERY.length){
+  const zoomIcon = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  const set = GALLERY.map(g => `<figure class="m-item"><img src="${esc(g.src)}" alt="${esc(g.label||'Photo')}" loading="lazy" style="object-position:${esc(g.pos||'50% 50%')}">${g.label?`<span>${esc(g.label)}</span>`:''}<button class="m-zoom" data-zoom="${esc(g.src)}" aria-label="View photo larger">${zoomIcon}</button></figure>`).join('');
+  const track = $('#marquee-track');
+  track.innerHTML = set + set.replace(/<figure /g,'<figure aria-hidden="true" ').replace(/<button /g,'<button tabindex="-1" ');
+  track.style.setProperty('--dur', Math.max(30, GALLERY.length*6)+'s');
+
+  // Click the strip to pause / play (the small button on each photo opens it larger)
+  const mq = document.querySelector('.marquee'), hint = $('#marquee-hint');
+  const setPaused = v => { mq.classList.toggle('paused', v); hint.textContent = v ? 'Paused · click to play' : 'Click to pause'; };
+  mq.tabIndex = 0;
+  mq.addEventListener('click', e => { if(e.target.closest('.m-zoom')) return; setPaused(!mq.classList.contains('paused')); });
+  mq.addEventListener('keydown', e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); setPaused(!mq.classList.contains('paused')); } });
+}else{
+  $('#moments').remove();
+  document.querySelector('.links a[href="#moments"]').remove();
+}
+
+// Skills
+$('#skills-grid').innerHTML = Object.entries(SKILLS).map(([g,items]) => `
+  <div class="glass"><h3>${esc(g)}</h3><div class="chips">${items.map(i=>`<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('');
+
+// Copy buttons
+document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+  try{ await navigator.clipboard.writeText(btn.dataset.copy); const t=btn.textContent; btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent=t,1500); }
+  catch(e){ btn.textContent='Failed'; }
+}));
+
+// Scroll reveal
+// threshold 0 = muncul begitu bagian mulai terlihat, jadi bagian yang tinggi (Experience) tidak pernah tertahan
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:0, rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+}else{
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+
+/* ---------- lightbox (any element with data-zoom) + gallery ---------- */
+const lb=$('#lightbox');
+document.addEventListener('click',e=>{
+  const z=e.target.closest('[data-zoom]');
+  if(z){ lb.querySelector('img').src=z.dataset.zoom; lb.classList.add('open'); }
+  else if(lb.classList.contains('open')){ lb.classList.remove('open'); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('open'); });
+
+</script>
+</body>
+</html>
